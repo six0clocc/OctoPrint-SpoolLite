@@ -1,0 +1,19 @@
+<div class="spoollite-sidebar">
+    <h4>Current Spool</h4>
+
+    <div data-bind="if: selectedSpool">
+        <strong data-bind="text: selectedSpool().name"></strong><br>
+        <span data-bind="text: selectedSpool().material"></span><br><br>
+
+        Used:
+        <span data-bind="text: selectedSpool().used.toFixed(1)"></span> g
+        <br>
+
+        Remaining:
+        <span data-bind="text: remaining"></span> g
+    </div>
+
+    <div data-bind="ifnot: selectedSpool">
+        No spool selected.
+    </div>
+</div>

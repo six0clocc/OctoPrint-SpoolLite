@@ -1,0 +1,67 @@
+<div class="settings_plugin_spoollite">
+    <h3>SpoolLite</h3>
+
+    <p>
+        Reads legacy FilamentManager database:
+        <code>~/.octoprint/data/filamentmanager/filament.db</code>
+    </p>
+
+    <div class="control-group">
+        <label class="control-label">Selected spool</label>
+        <div class="controls">
+            <select data-bind="
+                options: spools,
+                optionsText: function(spool) {
+                    return spool.name + ' - ' + spool.material + ' - used ' + spool.used.toFixed(2) + 'g';
+                },
+                optionsValue: 'id',
+                value: selectedSpoolId
+            "></select>
+
+            <button class="btn btn-primary" data-bind="click: saveSelection">
+                Save
+            </button>
+
+            <button class="btn" data-bind="click: loadSpools">
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <div data-bind="if: selectedSpool">
+        <h4>Current spool</h4>
+
+        <table class="table table-striped table-condensed">
+            <tbody>
+                <tr>
+                    <th>Name</th>
+                    <td data-bind="text: selectedSpool().name"></td>
+                </tr>
+                <tr>
+                    <th>Vendor</th>
+                    <td data-bind="text: selectedSpool().vendor"></td>
+                </tr>
+                <tr>
+                    <th>Material</th>
+                    <td data-bind="text: selectedSpool().material"></td>
+                </tr>
+                <tr>
+                    <th>Weight</th>
+                    <td><span data-bind="text: selectedSpool().weight"></span> g</td>
+                </tr>
+                <tr>
+                    <th>Used</th>
+                    <td><span data-bind="text: selectedSpool().used.toFixed(2)"></span> g</td>
+                </tr>
+                <tr>
+                    <th>Remaining</th>
+                    <td><span data-bind="text: remaining"></span> g</td>
+                </tr>
+                <tr>
+                    <th>Cost</th>
+                    <td>$<span data-bind="text: selectedSpool().cost"></span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
